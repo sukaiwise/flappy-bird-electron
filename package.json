@@ -1,0 +1,115 @@
+{
+  "name": "flappy-bird-desktop",
+  "version": "1.0.0",
+  "description": "Flappy Bird Desktop Application - A fun and addictive arcade game",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "build-mac": "electron-builder --mac",
+    "build-linux": "electron-builder --linux",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win --x64"
+  },
+  "keywords": [
+    "flappy-bird",
+    "game",
+    "electron",
+    "desktop-app",
+    "arcade"
+  ],
+  "author": "Flappy Bird Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^30.5.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.example.flappybird",
+    "productName": "Flappy Bird",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "package.json",
+      "assets/**/*"
+    ],
+    "extraResources": [],
+    "compression": "maximum",
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "signDlls": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Flappy Bird",
+      "include": "",
+      "license": ""
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.games",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "Game",
+      "maintainer": "Flappy Bird Developer",
+      "vendor": "Flappy Bird Developer",
+      "synopsis": "A fun and addictive arcade game",
+      "description": "Flappy Bird Desktop - Navigate through pipes and achieve the highest score!"
+    },
+    "portable": {
+      "artifactName": "FlappyBird-${version}-portable.${ext}"
+    }
+  }
+}
